@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f0c">
+  <meta name="description" content="Track the 103,295 push-up year: 100 every day plus one extra for every day of the challenge.">
+  <title>103K Push-Ups</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">THE 103,295 YEAR</p>
+        <h1>100 + today.<br>Every day.</h1>
+        <p class="sub">Day 1 is 101 push-ups. Day 365 is 465. Future you can deal with it.</p>
+      </div>
+      <button id="installBtn" class="install" hidden>Install app</button>
+    </header>
+
+    <section class="card today">
+      <div class="row between">
+        <div>
+          <p class="label" id="dateLabel">Today</p>
+          <h2><span id="todayDone">0</span><span class="muted"> / <span id="todayTarget">101</span></span></h2>
+        </div>
+        <div class="day-badge">DAY <strong id="dayNumber">1</strong></div>
+      </div>
+      <div class="progress" aria-label="Today's progress"><div id="todayBar"></div></div>
+      <p id="todayMessage" class="message">Log your first set.</p>
+
+      <div class="quick-grid" aria-label="Quick add push-ups">
+        <button data-add="5">+5</button>
+        <button data-add="10">+10</button>
+        <button data-add="15">+15</button>
+        <button data-add="20">+20</button>
+        <button data-add="25">+25</button>
+        <button data-add="50">+50</button>
+      </div>
+
+      <form id="customForm" class="custom">
+        <label>
+          <span>Custom set</span>
+          <input id="customInput" type="number" inputmode="numeric" min="1" max="1000" placeholder="e.g. 12" required>
+        </label>
+        <button type="submit">Add set</button>
+      </form>
+
+      <div class="row actions">
+        <button id="undoBtn" class="secondary">Undo last set</button>
+        <button id="completeBtn" class="secondary">Fill to target</button>
+      </div>
+      <p id="setsToday" class="sets">No sets logged yet.</p>
+    </section>
+
+    <section class="stats">
+      <article class="card stat"><span>Total done</span><strong id="totalDone">0</strong><small>of 103,295</small></article>
+      <article class="card stat"><span>Remaining</span><strong id="totalLeft">103,295</strong><small>push-ups</small></article>
+      <article class="card stat"><span>Days complete</span><strong id="daysComplete">0</strong><small>of 365</small></article>
+      <article class="card stat"><span>Current streak</span><strong id="streak">0</strong><small>days</small></article>
+    </section>
+
+    <section class="card">
+      <div class="row between">
+        <h2>Year progress</h2>
+        <strong id="yearPercent">0%</strong>
+      </div>
+      <div class="progress big"><div id="yearBar"></div></div>
+      <div class="row between small muted">
+        <span id="expectedByNow">Expected by now: 0</span>
+        <span id="pace">Pace: —</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Next targets</h2>
+      <div id="upcoming" class="upcoming"></div>
+    </section>
+
+    <section class="card">
+      <h2>History</h2>
+      <div id="history" class="history"></div>
+    </section>
+
+    <section class="card settings">
+      <h2>Settings & backup</h2>
+      <label class="setting">
+        <span>Challenge start date</span>
+        <input id="startDate" type="date">
+      </label>
+      <p class="small muted">Changing the start date recalculates day numbers and targets. Your logged push-ups stay saved on this device.</p>
+      <div class="row actions wrap">
+        <button id="exportBtn" class="secondary">Export backup</button>
+        <label class="file-button secondary">Import backup<input id="importInput" type="file" accept="application/json" hidden></label>
+        <button id="resetBtn" class="danger">Reset all data</button>
+      </div>
+      <p class="small muted">Install: open this page in Chrome, tap the three-dot menu, then “Add to Home screen” or “Install app”.</p>
+    </section>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
