@@ -7,8 +7,10 @@ const $ = (id) => document.getElementById(id);
 const fmt = new Intl.NumberFormat("en-US");
 
 function localISO(date = new Date()) {
-  const copy = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-  return copy.toISOString().slice(0, 10);
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
 }
 function parseISO(value) {
   const [y, m, d] = value.split("-").map(Number);
@@ -61,6 +63,18 @@ function prettyDate(dateISO) {
   return parseISO(dateISO).toLocaleDateString(undefined, {
     weekday: "short", day: "numeric", month: "short", year: "numeric"
   });
+}
+
+// The first version converted local midnight to UTC, which put Japan one day
+// behind. Move any Day 1 sets saved under 2026-12-31 into 2027-01-01 once.
+if (!state.timezoneFixV2) {
+  const buggyDate = localISO(addDays(parseISO(state.startDate), -1));
+  if (todayISO() === state.startDate && Array.isArray(state.logs[buggyDate]) && state.logs[buggyDate].length) {
+    state.logs[state.startDate] = [...setsFor(state.startDate), ...state.logs[buggyDate]];
+    delete state.logs[buggyDate];
+  }
+  state.timezoneFixV2 = true;
+  saveState();
 }
 
 function toast(message) {
